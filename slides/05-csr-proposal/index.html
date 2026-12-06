@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTC — Funding Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="slide.css">
+</head>
+<body>
+<main class="stage" id="stage">
+  <!-- the daylit studio, exactly as slide 04b leaves it; then the person's video: the door opens,
+       sunlight, wind and leaves (media/room-intro), then the wind keeps moving (media/room-loop) -->
+  <img class="studio" src="media/room.jpg" alt="">
+  <video class="room" id="loopv" muted playsinline loop preload="auto" data-clip="room-loop"></video>
+  <video class="room" id="intro" muted playsinline preload="auto" data-clip="room-intro"></video>
+
+  <!-- the classroom TV on its cart, rolled in for Programme 1 (three.js, tv.js; source in ../tv) -->
+  <!-- the clips on the TV screen: 1 Actor Training, 2 Six-Month Fellowship & Community Outreach -->
+  <video class="tvclip" id="tv1" data-tv="0" muted playsinline loop preload="auto" data-clip="tv-1"></video>
+  <video class="tvclip" id="tv2" data-tv="1" muted playsinline loop preload="auto" data-clip="tv-2"></video>
+
+  <!-- 1. The ask (the proposal's own words) -->
+  <div class="fly" id="askFly">
+    <!-- the ask; its last line is a button that turns the sheet over: what OTC puts in -->
+    <div class="turn askTurn" id="askTurn">
+    <article class="sheet face" id="askSheet">
+      <span class="kicker">Funding Proposal · 2027–28</span>
+      <p class="label">Total Funding Requested</p>
+      <p class="big">₹31,96,200</p>
+      <p class="lede">This request covers two distinct, complementary programmes over the 2027–2028 operational cycle:</p>
+      <ul class="rows">
+        <li><span>Programme 1: Actor Training Programme &amp; Six-Month Fellowship<small class="per">₹4,06,000 per fellow · 6 fellows</small></span><strong>₹24,36,000</strong></li>
+        <li><span>Programme 2: OTC Intimate Theatre Festival<small class="per">₹25,000 per local team · ₹76,300 per outstation team</small></span><strong>₹7,60,200</strong></li>
+      </ul>
+      <p class="foot"><span>Total project investment ₹35,23,200</span><span>OTC / self contribution ₹3,27,000</span><button type="button" class="red sched" id="schedBtn" aria-label="See what OTC puts in">What OTC puts in <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg></button></p>
+    </article>
+    <article class="sheet face back askBack" aria-label="What OTC puts in">
+      <span class="kicker">What OTC puts in</span>
+      <p class="label">OTC / self contribution</p>
+      <p class="big">₹3,27,000</p>
+      <dl class="items puts">
+        <div><dt>₹1,20,000</dt><dd><b>Studio rental, utilities and electricity</b><span>In kind: Our Theatre Studio, Koramangala, for rehearsals, workshops and performances</span></dd></div>
+        <div><dt>₹2,07,000</dt><dd><b>Participant tuition</b><span>Co-funded by participants to ensure commitment</span></dd></div>
+        <div><dt>₹35,23,200</dt><dd><b>Total project investment</b><span>₹31,96,200 funding requested + ₹3,27,000 from OTC</span></dd></div>
+      </dl>
+      <p class="foot"><span>Our Theatre Collective is a registered non-profit trust</span><button type="button" class="red sched" id="schedBack">← Back to the ask</button></p>
+    </article>
+    </div>
+  </div>
+
+  <!-- 2 and 3. Programme 1: Phase 1 on the front of the sheet, Phase 2 on the back -->
+  <div class="fly" id="p1Fly">
+    <div class="turn" id="p1Turn">
+      <article class="sheet face front">
+        <span class="kicker">Programme 1 · Phase 1</span>
+        <h1>Actor Training</h1>
+        <p class="lede"><em>Working Through the Self</em></p>
+        <dl class="facts two">
+          <div><dt>June 7 – August 15, 2027</dt><dd>Duration</dd></div>
+          <div><dt>6 emerging theatre practitioners</dt><dd>aged 21–35 years</dd></div>
+        </dl>
+        <ul class="mods" aria-label="Modules">
+          <li>Body &amp; Alignment</li><li>Presence &amp; Spatial Awareness</li><li>Emotion &amp; Aesthetics</li><li>Text Analysis &amp; Voice</li><li>Technical &amp; Production Skills</li><li>Movement &amp; Breath</li><li>Embodied Writing &amp; Storytelling</li>
+        </ul>
+        <p class="foot"><span>Phase culmination: an ensemble theatrical production created and performed by the 6 cohort members</span></p>
+      </article>
+      <article class="sheet face back">
+        <span class="kicker">Programme 1 · Phase 2</span>
+        <h1 class="h1-sm">Six-Month Paid Fellowship &amp; Community Outreach</h1>
+        <p class="when">October 2027 – March 2028</p>
+        <dl class="facts stack">
+          <div><dt>₹15,000/month</dt><dd>stipend</dd></div>
+          <div><dt>60 free engagements</dt><dd>each of the 6 fellows presents 10 free performance-and-workshop sessions for children</dd></div>
+          <div><dt>90 minutes</dt><dd>a 30-minute solo performance followed by a 1 hour interactive workshop</dd></div>
+          <div><dt>1,500+ children</dt><dd>a minimum audience of 25 children per show</dd></div>
+        </dl>
+        <p class="foot"><span class="hi">Government schools, NGOs, orphanages, and institutions serving underserved communities</span></p>
+      </article>
+    </div>
+  </div>
+
+  <!-- a few leaves and bougainvillea blow in from the door: behind the TV, in front of the sheets -->
+  <canvas class="drift" id="drift" width="1920" height="1080" aria-hidden="true"></canvas>
+  <canvas class="tv" id="tv"></canvas>
+
+  <!-- 4. Programme 2: the camera goes into the TV. Its picture fills the frame: the first frame of slide 06,
+       under the same scan lines, grain and glass, so 06 carries straight on -->
+  <div class="dive" id="dive" aria-hidden="true">
+    <img src="media/fest-open.jpg" alt="">
+    <div class="scan"></div>
+    <canvas class="grain" id="grain" width="480" height="270"></canvas>
+    <div class="glass"></div>
+  </div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+
+  <button class="next" id="next" type="button" hidden>Next</button>
+</main>
+<script src="sound.js"></script>
+<script src="tv.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>

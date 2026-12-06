@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTC — Slide 04b</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="slide.css">
+</head>
+<body>
+<main class="stage" id="stage">
+  <!-- the studio in daylight, hidden behind black curtains on the back and side walls -->
+  <div class="room" id="room">
+    <img class="studio" src="media/room.jpg" alt="">
+    <canvas class="drapes" id="drapes" width="1920" height="1080"></canvas>
+    <canvas class="dust" id="dust" width="1920" height="1080"></canvas>
+    <div class="dark" id="dark"></div>
+  </div>
+
+  <!-- where slide 04 left off: the table from above, the chosen card turned over -->
+  <div class="table" id="table">
+    <img class="closeup" src="media/closeup.jpg" alt="">
+    <img class="tcard" id="tcard1" src="media/card1.webp" alt="">
+    <img class="tcard" id="tcard2" src="media/card2.webp" alt="">
+    <img class="tcard" id="tcard3" src="media/card3.webp" alt="">
+    <div class="vignette"></div>
+  </div>
+
+  <!-- the energy the card beams out -->
+  <canvas class="energy" id="energy" width="960" height="540"></canvas>
+
+  <!-- version 2: the choice. Three cards float in the dark room, their names under them -->
+  <div class="choose" id="choose">
+    <div class="fc" id="fc1" role="button" tabindex="-1" aria-label="Vision, Mission &amp; Values" data-section="vision-mission-values">
+      <div class="fflip"><img class="fart" src="media/card1.webp" alt=""><div class="fface"><span>Vision, Mission &amp; Values</span></div></div>
+      <p class="flabel">Vision, Mission &amp; Values</p>
+    </div>
+    <div class="fc" id="fc2" role="button" tabindex="-1" aria-label="Who Are We" data-section="who-are-we">
+      <div class="fflip"><img class="fart" src="media/card2.webp" alt=""><div class="fface"><span>Who Are We</span></div></div>
+      <p class="flabel">Who Are We</p>
+    </div>
+    <div class="fc" id="fc3" role="button" tabindex="-1" aria-label="Funding Proposal" data-section="csr-proposal">
+      <div class="fflip"><img class="fart" src="media/card3.webp" alt=""><div class="fface"><span>Funding Proposal</span></div></div>
+      <p class="flabel">Funding Proposal</p>
+    </div>
+  </div>
+
+  <!-- the chosen card: it flies off the table and hovers in the centre of the space -->
+  <div class="fly" id="fly">
+    <div class="tilt" id="tilt">
+      <img class="back" id="flyBack" src="media/card3.webp" alt="">
+      <div class="face" id="face"><span id="title">Funding Proposal</span></div>
+      <div class="charge" id="charge"></div>
+    </div>
+  </div>
+
+  <div class="flash" id="flash"></div>
+  <div class="blackout" id="blackout"></div>
+</main>
+<script src="sound.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>

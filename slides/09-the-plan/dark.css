@@ -1,0 +1,86 @@
+/* The plan, in the dark studio: the same look as Vision, Mission & Values and Who Are We.
+   Loaded after slide.css; it only recolours and restyles, the layout stays the same. */
+:root { --ink: #fff3e4; --paper: #140d0b; --bone: #f0e9e3; --warm: #ffcf9a; --gold: #e7b04a; --teal: #6fc0c4; --spot: #e8343e; }
+.stage { background: #000; color: var(--bone); }
+.bg { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; opacity: 0; }
+.fx { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, .55) 100%); }
+.sl { background: transparent; }
+.blob { display: none; }
+
+/* words */
+.eyebrow { color: #f0565d; font-weight: 700; letter-spacing: .2em; }
+.sl h2 { color: var(--ink); text-shadow: 0 0 40px rgba(255, 190, 120, .25), 0 4px 30px rgba(0, 0, 0, .7); }
+.sl .sub { color: rgba(240, 233, 227, .78); }
+.sl h3 { color: var(--ink); }
+.sl p { color: rgba(240, 233, 227, .86); }
+.hl { color: var(--warm); }
+.sl i { color: var(--warm); }
+
+/* every card: a dark glass panel with a warm edge, like the boxes in Who Are We */
+.card, .tier, .prog, .stepc, .rcol, .ledger {
+  background: rgba(20, 12, 10, .66); border: 1.5px solid rgba(255, 207, 154, .32);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 230, 200, .1);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.card { border-top: 4px solid var(--spot); }
+.card:nth-child(2) { border-top-color: var(--gold); } .card:nth-child(3) { border-top-color: var(--teal); }
+.more { border-color: rgba(255, 207, 154, .55); color: var(--warm); }
+.more:hover { background: rgba(255, 214, 160, .1); }
+.more:focus-visible { outline-color: var(--warm); }
+
+/* impact */
+.big b { color: #ff6b6b; text-shadow: 0 0 30px rgba(255, 90, 90, .25); }
+.tier:nth-child(2) .big b { color: var(--gold); } .tier:nth-child(3) .big b { color: var(--teal); }
+.big small { color: rgba(240, 233, 227, .62); }
+.tier p b { color: var(--warm); }
+
+/* budget */
+.bar { background: rgba(255, 214, 160, .08); }
+.seg.otc { background: var(--gold); }
+.otcl .dot { background: var(--gold); }
+.pbar { background: rgba(255, 214, 160, .1); }
+.pbar .p2 { background: var(--teal); }
+.amt { color: var(--ink) !important; }
+.amt small { color: rgba(240, 233, 227, .55); }
+.brings { background: rgba(255, 214, 160, .1); border: 1.5px solid rgba(255, 207, 154, .25); }
+.brings b, .otcl b { color: var(--warm); }
+
+/* governance */
+.stepc .num { background: var(--spot); color: #fff; }
+.money .chip { background: rgba(255, 243, 228, .92); color: #1c1412; }
+.ledger .lh { color: rgba(240, 233, 227, .55) !important; }
+.ledger li { color: rgba(240, 233, 227, .86); border-bottom-color: rgba(255, 207, 154, .2); }
+.ledger li b { color: var(--ink); }
+
+/* reporting */
+.rcol .tag { background: var(--ink); color: #1c1412; }
+.rcol:nth-child(2) .tag { background: var(--gold); } .rcol:nth-child(3) .tag { background: var(--spot); color: #fff; }
+.rcol .when { color: rgba(240, 233, 227, .55); }
+.rcol li { color: rgba(240, 233, 227, .86); }
+.rcol li::marker { color: #f0565d; }
+.anim { background: rgba(255, 214, 160, .07); }
+#anA .ink { border-color: rgba(255, 90, 90, .9); color: rgba(255, 110, 110, .95); }
+#anB .tl { background: rgba(255, 214, 160, .2); }
+#anB .dotp { background: var(--gold); }
+#anB .mo { color: rgba(240, 233, 227, .6); }
+#anB .mo::before { background: #1a120f; border-color: rgba(255, 207, 154, .5); }
+#anB .cap { color: rgba(240, 233, 227, .55) !important; }
+
+/* Bengaluru's skyline: warm lines of light on the dark */
+.sky { stroke: rgba(255, 226, 190, .72); }
+.sky .fillb { fill: rgba(255, 214, 160, .05); }
+.sky .ground { stroke: rgba(255, 226, 190, .3); }
+.sky .back { stroke: rgba(255, 226, 190, .18); }
+.sky .folk { stroke: #f0e9e3; }
+.artist figcaption { background: rgba(20, 12, 10, .8); color: var(--warm); }
+
+/* thank you */
+.ty { color: var(--ink) !important; text-shadow: 0 0 50px rgba(255, 190, 120, .35); }
+.tyl { color: #f0565d !important; }
+.tys { color: rgba(240, 233, 227, .8) !important; }
+
+/* controls, as in the other dark slides */
+.pager { color: rgba(240, 233, 227, .5); }
+.next { color: var(--bone); background: rgba(10, 6, 7, .78); border: 1px solid rgba(240, 233, 227, .35); box-shadow: none; }
+.next:focus-visible { outline: 3px solid var(--bone); }
+.prog .note.per { margin-top: 6px; color: var(--warm, #ffcf9a); } .prog .note.per b { color: var(--ink); }

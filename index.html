@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Theatre Collective — Programme Overview and Impact Framework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<!-- The OTC deck: each slide runs in its own frame (added by deck.js) and talks to this page through
+     the Slide Kit messages. The map of slides and cards is in deck.js. Press M (or the Sections button) for the menu. -->
+<main class="deck" id="deck">
+  <button class="nav prev" id="prev" type="button" aria-label="Back" hidden>
+    <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
+  </button>
+  <button class="nav next" id="next" type="button" aria-label="Forward" hidden>
+    <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+  </button>
+  <p class="paused-tag" id="pausedTag" hidden>Paused - press Space to resume</p>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Sections</span>
+  </button>
+  <nav class="menu" id="menu" aria-label="Sections" hidden></nav>
+  <!-- Skip: always there, top right; moves straight on to the next part -->
+  <button class="skip-btn" id="skipBtn" type="button">Skip<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l7 7-7 7M13 5l7 7-7 7"/></svg></button>
+</main>
+<script src="deck.js"></script>
+</body>
+</html>

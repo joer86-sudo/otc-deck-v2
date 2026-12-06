@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Theatre Collective — Programme Overview and Impact Framework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="stage" id="stage">
+  <!-- Opening: day room -> curtains close -> dark -> red spot -> Start -->
+  <div class="layer day" aria-hidden="true"></div>
+  <video class="film" id="film" muted playsinline preload="auto" aria-hidden="true">
+    <source src="media/curtain-film.mp4" type='video/mp4; codecs="avc1.640028"'>
+    <source src="media/curtain-film.webm" type='video/webm; codecs="vp9"'>
+  </video>
+  <!-- Side walls: dark drapes roll down with the back curtain (clipped to each wall's shape in the film) -->
+  <div class="layer sidewall left" aria-hidden="true"><div class="drape"></div></div>
+  <div class="layer sidewall right" aria-hidden="true"><div class="drape"></div></div>
+  <div class="layer blackout" aria-hidden="true"></div>
+  <img class="red" id="red" src="media/red-still.jpg" alt="" aria-hidden="true">
+  <div class="layer veil" aria-hidden="true"></div>
+
+  <section class="intro" id="intro">
+    <p class="eyebrow">Proposed programmes &middot; 2027&ndash;28</p>
+    <h1>Our Theatre Collective<span>Programme Overview and Impact Framework</span></h1>
+    <button class="enter" id="enter" type="button">Enter</button>
+  </section>
+
+  <!-- Red stage title (version 2): "A letter from Vivek Vijayakumaran" fades up, letter by letter -->
+  <svg class="prelude" viewBox="0 0 1920 220" aria-label="A letter from Vivek Vijayakumaran, Artistic Director, Our Theatre Collective" role="img">
+    <text class="l1" x="960" y="62" text-anchor="middle"><tspan class="ch" style="--i:0">A</tspan><tspan class="ch" style="--i:1">&#160;</tspan><tspan class="ch" style="--i:2">l</tspan><tspan class="ch" style="--i:3">e</tspan><tspan class="ch" style="--i:4">t</tspan><tspan class="ch" style="--i:5">t</tspan><tspan class="ch" style="--i:6">e</tspan><tspan class="ch" style="--i:7">r</tspan><tspan class="ch" style="--i:8">&#160;</tspan><tspan class="ch" style="--i:9">f</tspan><tspan class="ch" style="--i:10">r</tspan><tspan class="ch" style="--i:11">o</tspan><tspan class="ch" style="--i:12">m</tspan></text>
+    <text class="l2" x="960" y="180" text-anchor="middle"><tspan class="ch" style="--i:13">V</tspan><tspan class="ch" style="--i:14">i</tspan><tspan class="ch" style="--i:15">v</tspan><tspan class="ch" style="--i:16">e</tspan><tspan class="ch" style="--i:17">k</tspan><tspan class="ch" style="--i:18">&#160;</tspan><tspan class="ch" style="--i:19">V</tspan><tspan class="ch" style="--i:20">i</tspan><tspan class="ch" style="--i:21">j</tspan><tspan class="ch" style="--i:22">a</tspan><tspan class="ch" style="--i:23">y</tspan><tspan class="ch" style="--i:24">a</tspan><tspan class="ch" style="--i:25">k</tspan><tspan class="ch" style="--i:26">u</tspan><tspan class="ch" style="--i:27">m</tspan><tspan class="ch" style="--i:28">a</tspan><tspan class="ch" style="--i:29">r</tspan><tspan class="ch" style="--i:30">a</tspan><tspan class="ch" style="--i:31">n</tspan></text>
+    <text class="l3" x="960" y="230" text-anchor="middle">Artistic Director, Our Theatre Collective</text>
+  </svg>
+
+  <button class="start" id="start" type="button" hidden>Start</button>
+
+  <!-- The letter: one stage, a character per cue, timed to Vivek's recording -->
+  <section class="show" id="show" aria-hidden="true">
+    <div class="scenes" id="scenesBg"></div>
+    <!-- version 2: the letter as moving type, between the stage and the actors -->
+    <div class="typo" id="typo" role="status" aria-live="polite"></div>
+    <div class="scenes" id="scenes"></div>
+    <div class="kids-layer" id="kidsLayer"></div>
+    <canvas class="smoke" id="smoke" width="1920" height="1080"></canvas>
+  </section>
+  <div class="caption" id="caption" role="status" aria-live="polite"></div>
+  <div class="hint" id="hint">Click to pause</div>
+  <audio id="voice" src="media/recitation.mp3" preload="none"></audio>
+
+  <!-- Back / forward: invisible until the mouse is near the edge -->
+  <button class="nav prev" id="prev" type="button" aria-label="Back" hidden>
+    <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
+  </button>
+  <button class="nav next" id="next" type="button" aria-label="Forward">
+    <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+  </button>
+
+  <div class="ui">
+    <button class="chip" id="skip" type="button" hidden>Skip</button>
+    <button class="chip" id="replay" type="button" hidden>Replay</button>
+  </div>
+
+  <!-- Q06 "AI world": flat cartoon look (posterised colour, inked outline) -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <filter id="toon" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feComponentTransfer in="SourceGraphic" result="flat">
+        <feFuncR type="discrete" tableValues="0.05 0.3 0.55 0.8 1"/>
+        <feFuncG type="discrete" tableValues="0.05 0.3 0.55 0.8 1"/>
+        <feFuncB type="discrete" tableValues="0.05 0.3 0.55 0.8 1"/>
+        <feFuncA type="discrete" tableValues="0 0 0 1"/>
+      </feComponentTransfer>
+      <feColorMatrix in="flat" type="saturate" values="1.7" result="bold"/>
+      <feMorphology in="flat" operator="dilate" radius="3" result="thick"/>
+      <feFlood flood-color="#140b08"/>
+      <feComposite in2="thick" operator="in" result="ink"/>
+      <feMerge><feMergeNode in="ink"/><feMergeNode in="bold"/></feMerge>
+    </filter>
+  </svg>
+</main>
+<script src="kit.js"></script>
+<script src="opening.js"></script>
+<script src="kids.js"></script>
+<script src="typo.js"></script>
+<script src="show.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

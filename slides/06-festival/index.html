@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTC — Programme 2: Intimate Theatre Festival</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="slide.css">
+</head>
+<body>
+<main class="stage" id="stage">
+  <!-- inside the TV. 1: the map of India, the four groups fly in; 2: the festival on black, the performance clip between the words -->
+  <!-- the performance (a sample from the person's festival clip, about a minute), on plain black -->
+  <video class="perf" id="perf" muted playsinline loop preload="auto" data-clip="fest-a"></video>
+  <canvas class="gl" id="gl"></canvas>
+  <div class="floorFade" id="floorFade" aria-hidden="true"></div>
+  <!-- the left side falls to black behind the festival's name; an audience, in silhouette, watches -->
+  <div class="leftFade" id="leftFade" aria-hidden="true"></div>
+  <canvas class="crowd" id="crowd" width="1920" height="1080" aria-hidden="true"></canvas>
+
+  <!-- the map's words (the proposal's own) -->
+  <section class="mapTxt" id="mapTxt" aria-label="Programme 2">
+    <p class="kicker t" data-at="150">Programme 2</p>
+    <h1 class="t" data-at="350">OTC <em>Intimate</em> Theatre Festival</h1>
+    <p class="huge t" data-at="800"><span class="n">6</span> productions</p>
+    <p class="row t" data-at="1300"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z"/></svg><span><b>4</b> from across India</span></p>
+    <p class="row t" data-at="1700"><span class="dot" aria-hidden="true"></span><span><b>2</b> from Bengaluru</span></p>
+    <p class="small t" data-at="2200">Chosen by a national open call</p>
+  </section>
+  <p class="blr" id="blr">Bengaluru</p>
+
+  <!-- the studio's words: the name above, the facts below, the performance between -->
+  <header class="stageTxt" id="stageTxt" aria-label="The festival">
+    <p class="kicker s" data-at="150">Programme 2</p>
+    <p class="fest s" data-at="250">OTC <em>Intimate</em> Theatre Festival</p>
+    <h2 class="s" data-at="400"><em>Your Friendly Neighbourhood Theatre</em></h2>
+    <p class="when s" data-at="700">September 17–19 and 24–26, 2027<span class="sep" aria-hidden="true"></span>Our Theatre Studio, Koramangala</p>
+  </header>
+  <footer class="facts" id="facts">
+    <div class="rule s" data-at="1500" aria-hidden="true"></div>
+    <div class="shows s" data-at="1700">
+      <span class="n">10</span>
+      <span class="what"><span class="word">shows</span><span class="line">getting audiences up close and personal with performance and the craft</span></span>
+    </div>
+    <div class="ask" id="ask">
+      <span class="lab">Festival funding ask</span>
+      <strong>₹7,60,200</strong>
+      <span class="sch">₹25,000 per local team · ₹76,300 per outstation team</span>
+    </div>
+  </footer>
+
+  <!-- the TV's glass, its scan lines and its grain, over everything -->
+  <div class="scan" aria-hidden="true"></div>
+  <canvas class="grain" id="grain" width="480" height="270" aria-hidden="true"></canvas>
+  <div class="glass" aria-hidden="true"></div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+</main>
+<script src="fest.js"></script>
+<script src="sound.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>

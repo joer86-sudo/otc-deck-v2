@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTC — Vision, Mission &amp; Values</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="slide.css">
+</head>
+<body>
+<main class="stage" id="stage">
+  <!-- the studio in the dark, curtains down; one light travels with the story -->
+  <img class="bg" id="bg" src="media/dark.jpg" alt="">
+  <canvas class="fx" id="fx" width="1920" height="1080" aria-hidden="true"></canvas>
+  <div class="vig" aria-hidden="true"></div>
+
+  <!-- Vivek's document, "OTC - Vision, Mission, Values", in his words -->
+
+  <!-- 0 · Vision: one sentence, word by word, as the light opens -->
+  <section class="panel vision" id="p0" aria-label="Vision">
+    <p class="kicker ph" data-at="200">Our Theatre Collective · Vision</p>
+    <p class="vline" id="vline">We envision a world where theatre serves as a vehicle for deep empathy and authentic connection, creating <em>vibrant sanctuaries</em> for human truth, diversity, and meaningful dialogue.</p>
+  </section>
+
+  <!-- 1 to 3 · Mission: a paragraph each ("who we are" now opens the Who Are We section), the words on the left, a picture on the right -->
+  <section class="panel mission" id="p1" aria-label="Our Mission: why we exist">
+    <p class="kicker ph" data-at="0">Our Mission</p>
+    <p class="tag ph" data-at="150">Why we exist</p>
+    <div class="para">
+      <span class="ph" data-at="500">We exist to democratize access to theatre by bridging storytelling with everyday life—offering a safe, open, and non-judgmental space where people can reconnect with what it means to <b>feel alive in their bodies.</b></span>
+      <span class="ph" data-at="2300">As an active model for sustained theatre practice, we create an environment where individuals are allowed to <b>learn, experiment, fail, and grow</b> without the pressure of immediate outcomes.</span>
+      <span class="ph" data-at="4100">This process-oriented approach drives authentic capacity building, empowering artists and community members to foster lasting, positive change in society while laying foundations that endure for a lifetime.</span>
+    </div>
+  </section>
+
+  <section class="panel mission" id="p2" aria-label="Our Mission: where we work">
+    <p class="kicker ph" data-at="0">Our Mission</p>
+    <p class="tag ph" data-at="150">Where we work</p>
+    <div class="para">
+      <span class="ph" data-at="500">While OTC operates out of <b>Our Theatre Studio (OTS)</b>—our neighborhood workspace in Bengaluru that acts as an incubator for rehearsals, workshops, and intimate performances—our artistic footprint reaches <b>far beyond our physical venue.</b></span>
+      <span class="ph" data-at="2600">OTC creates original theatre (including productions for children), delivers pedagogical training (including children) and tours productions to major stages, community spaces, and alternative venues across Bengaluru, India, tier-two towns, and international platforms.</span>
+    </div>
+  </section>
+
+  <section class="panel mission" id="p3" aria-label="Our Mission: who we serve">
+    <p class="kicker ph" data-at="0">Our Mission</p>
+    <p class="tag ph" data-at="150">Who we serve</p>
+    <div class="para">
+      <span class="ph" data-at="500">We serve <b>artists, learners, and audiences</b> across diverse demographics by connecting rigorous training with innovative contemporary performance.</span>
+      <span class="ph" data-at="2200">For practitioners, we offer space, incubation, and person-centered methodologies that foster deep reflection and creative discovery.</span>
+      <span class="ph" data-at="3600">For audiences, we present fresh, thought-provoking storytelling that invites viewers to engage with their own questions, cultivating shared empathy and authentic connection across all stages.</span>
+    </div>
+  </section>
+
+  <!-- 4 · Values: a warm-up circle; each value steps into its own light, then the circle joins -->
+  <section class="panel values" id="p4" aria-label="Values">
+    <p class="kicker ph" data-at="0">Our Theatre Collective</p>
+    <h1 class="vtitle ph" data-at="150">Values</h1>
+    <div class="cols">
+      <div class="col" data-k="0"><span class="n">1</span><h3>Empathy</h3><p>Grounding performance and relationships in human truth, authenticity, deep listening, and social impact.</p></div>
+      <div class="col" data-k="1"><span class="n">2</span><h3>Artistic Rigor &amp; Search</h3><p>Viewing theatre as a continuous inquiry-embracing risk, trial, and creative discovery.</p></div>
+      <div class="col" data-k="2"><span class="n">3</span><h3>Community</h3><p>Fostering collaborative spaces where dialogue, ensemble learning, and deep reflection drive personal and social transformation.</p></div>
+      <div class="col" data-k="3"><span class="n">4</span><h3>Integrity</h3><p>Approaching artistic practice, governance, and collaboration with transparent humility and an open mind.</p></div>
+      <div class="col" data-k="4"><span class="n">5</span><h3>Adaptability</h3><p>Sustaining focus, discipline, and creative agility across shifting constraints and production environments.</p></div>
+    </div>
+  </section>
+
+  <p class="pager" id="pager"></p>
+  <button class="next" id="next" type="button" hidden>Next</button>
+</main>
+<script src="sound.js"></script>
+<script src="slide.js"></script>
+</body>
+</html>
