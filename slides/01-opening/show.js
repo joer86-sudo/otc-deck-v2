@@ -72,6 +72,7 @@
   function warm() {
     if (warmed) return; warmed = true;
     deferred.forEach(function (d) { d[0].src = d[1]; }); deferred = [];
+    ["Q06_figure_no_arm_toon.png", "Q06_horse_arm_toon.png"].forEach(function (f) { var i = new Image(); i.src = DIR + f; toonPre.push(i); });
     voice.preload = "auto";
     if (window.fetch && location.protocol !== "file:") {
       fetch(voice.getAttribute("src")).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) {
@@ -144,6 +145,16 @@
                  vx: (big ? 46 : 5) + Math.random() * 14, vy: -(big ? 12 : 24) - Math.random() * 12,
                  r: big ? 4 : 3, grow: big ? 11 : 8, life: 0, max: big ? 2.8 : 2.4, a: big ? .06 : .1,
                  wob: Math.random() * 6.28 });
+  }
+  /* The cartoon look (Q06) is drawn ahead of time (media/scenes/*_toon.png) and swapped in: a live SVG filter
+     on the swinging arm redrew every frame and froze slower laptops, holding back the words. */
+  var toonOn = false, toonPre = [];
+  function setToon(on) {
+    if (on === toonOn) return; toonOn = on;
+    Array.prototype.forEach.call(els[6].querySelectorAll("img.fig, img.arm"), function (im) {
+      if (!im.dataset.plain) { var s = im.getAttribute("src"); if (!s) return; im.dataset.plain = s; im.dataset.toon = s.replace(/\.png$/, "_toon.png"); }
+      im.src = on ? im.dataset.toon : im.dataset.plain;
+    });
   }
   function drawSmoke(t, dt, inQ6) {
     sctx.clearRect(0, 0, 1920, 1080);
@@ -262,7 +273,7 @@
     var inQ6 = active === 6;
     var gl = inQ6 && !reduce && GLITCH.some(function (r) { return inside(t, r); });
     q6.classList.toggle("glitch", gl); bgEls[6].classList.toggle("glitch", gl);
-    q6.classList.toggle("toon", inQ6 && !reduce && inside(t, TOON));
+    setToon(inQ6 && !reduce && inside(t, TOON));
     drawSmoke(t, dt, inQ6);
     if (window.OTC.kids) window.OTC.kids.update(t, active);
     window.OTC.typo.update(t);
@@ -307,7 +318,7 @@
     running = false; paused = false;
     stage.classList.remove("done", "paused"); hint.textContent = "Click to pause";
     replay.hidden = true; active = -1; shown = -1; lineEls = []; puffs = [];
-    els.concat(bgEls).forEach(function (el) { el.classList.remove("on", "glitch", "toon"); });
+    els.concat(bgEls).forEach(function (el) { el.classList.remove("on", "glitch", "toon"); }); setToon(false);
     window.OTC.typo.reset();
     caption.replaceChildren(); caption.className = "caption";
     sctx.clearRect(0, 0, 1920, 1080);
